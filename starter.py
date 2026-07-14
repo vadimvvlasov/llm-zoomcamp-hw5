@@ -36,12 +36,11 @@ index.fit(documents)
 
 # client = OpenAI()
 client = OpenAI(
-    model="ornith:latest",
     api_key="ollama",
     base_url="http://localhost:11434/v1",
 )
 
-rag = RAGBase(index=index, llm_client=client)
+rag = RAGBase(index=index, llm_client=client, model="granite4.1:3b")
 
 if __name__ == "__main__":
     query = "How does the agentic loop keep calling the model until it stops?"
