@@ -4,6 +4,7 @@ Sets up the text-search RAG from homework 1 and a shared OpenAI client.
 """
 
 import json
+import os
 from pathlib import Path
 
 from gitsource import GithubRepositoryDataReader
@@ -35,9 +36,13 @@ index = Index(text_fields=["content"], keyword_fields=["filename"])
 index.fit(documents)
 
 # client = OpenAI()
+# client = OpenAI(
+#     api_key="ollama",
+#     base_url="http://localhost:11434/v1",
+# )
 client = OpenAI(
-    api_key="ollama",
-    base_url="http://localhost:11434/v1",
+    api_key=os.getenv("OPENROUTER_API_KEY", ""),
+    base_url="https://openrouter.ai/api/v1",
 )
 
 rag = RAGBase(index=index, llm_client=client, model="granite4.1:3b")
